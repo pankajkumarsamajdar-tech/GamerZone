@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerZone Pro</title>
+    <!-- Premium Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top App Bar -->
+    <header class="app-bar">
+        <div class="user-profile" id="profileBtn">
+            <div class="avatar" id="userAvatar">?</div>
+            <div class="greeting">
+                <span class="hello" id="userName">Hello, Guest</span>
+                <span class="uid" id="userUid">Tap to Login</span>
+            </div>
+        </div>
+        <button id="walletBtn" class="wallet-pill">
+            <span class="wallet-icon">₹</span>
+            <span id="totalBalance">0</span>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Category Tabs -->
+        <div class="tabs">
+            <button class="tab active">Live Now</button>
+            <button class="tab">Upcoming</button>
+            <button class="tab">Results</button>
+        </div>
+
+        <!-- Tournament Grid -->
+        <section class="tournament-list" id="tournamentGrid">
+            <!-- Injected by JS -->
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active">🏠 Home</button>
+        <button class="nav-item">🏆 Matches</button>
+        <button class="nav-item" id="navProfileBtn">👤 Profile</button>
+    </nav>
+
+    <!-- 1. WALLET MODAL -->
+    <div id="walletModal" class="modal hidden">
+        <div class="modal-surface">
+            <div class="modal-header">
+                <h2>My Wallet</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            
+            <!-- Fixed Grid from your screenshot -->
+            <div class="balance-grid">
+                <div class="bal-box primary">
+                    <p>Deposit</p>
+                    <h3 id="depBal">₹0</h3>
+                </div>
+                <div class="bal-box success">
+                    <p>Winning</p>
+                    <h3 id="winBal">₹0</h3>
+                </div>
+                <div class="bal-box light">
+                    <p>Bonus</p>
+                    <h3 id="bonBal">₹0</h3>
+                </div>
+            </div>
+            
+            <div class="action-box">
+                <input type="number" id="addAmount" placeholder="Amount (Min ₹10)">
+                <button id="addMoneyBtn" class="btn-primary">Add Money via UPI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. LOGIN / AUTH MODAL (NEW) -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-surface">
+            <div class="modal-header">
+                <h2>Secure Login</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            
+            <div class="action-box" id="phoneSection">
+                <p style="font-size: 0.85rem; color: #64748B; margin-bottom: 5px;">Enter your mobile number to continue</p>
+                <input type="tel" id="phoneNumber" placeholder="10-digit Mobile Number" maxlength="10">
+                <button id="sendOtpBtn" class="btn-primary">Get OTP</button>
+            </div>
+
+            <div class="action-box hidden" id="otpSection">
+                <p style="font-size: 0.85rem; color: #10B981; margin-bottom: 5px;">OTP sent to your number!</p>
+                <input type="number" id="otpCode" placeholder="Enter 6-digit OTP" maxlength="6">
+                <input type="text" id="gameUid" placeholder="Free Fire UID (Optional)">
+                <button id="verifyOtpBtn" class="btn-primary">Verify & Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
